@@ -1,0 +1,563 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f2f5f9;
+}
+.tentang-container {
+    max-width: 1400px;
+    margin: 50px auto;
+    background-color: #cecece; /* biru gelap */
+    color: #000000;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    line-height: 1.6;
+    font-size: 18px;
+}
+.kontak-container {
+    max-width: 1500px;
+    margin: 150px auto;
+    padding: 20px;
+    background-color: #ffffff;;
+    border: 3px solid #060a33; /* Warna ungu seperti di gambar */
+    border-radius: 10px;
+    text-align: center;
+}
+
+.kontak-container h1 {
+    color: #000000;
+    font-size: 50px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.kontak-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.kontak-item {
+    flex: 1;
+    min-width: 400px;
+    max-width: 500px;
+}
+
+.kontak-item img {
+    width: 100px;
+    margin-bottom: 5px;
+}
+
+.kontak-item h3 {
+    font-size: 20px;
+    color: #000000;
+    font-weight: 700;
+}
+
+.kontak-item p {
+    color: #000000;
+    font-size: 16px;
+    line-height: 1.6;
+}
+.navbar {
+    background-color: #0a0c34;
+    padding: 0 30px;
+    height: 80px; /* Tetap, agar tidak membesar */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.content {
+    padding-top: 90px;
+}
+
+.logo img {
+    height: 80px; /* Sesuaikan tinggi logo yang kamu inginkan */
+    max-height: 80%; /* Jaga agar tidak melebihi navbar */
+    width: auto; /* Hindari pemaksaan lebar */
+    object-fit: contain;
+}
+
+.menu a {
+    color: white;
+    margin-left: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* === BACKGROUND SLIDER DENGAN KOLASE === */
+.slider-background-collage {
+    position: absolute;
+    top: 90px; /* tepat di bawah navbar */
+    left: 0;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.slider-track-collage {
+    display: flex;
+    height: 100%;
+    animation: slideCollage 60s linear infinite;
+}
+
+.collage-item {
+    flex-shrink: 0;
+    width: 250px;  /* Ukuran seragam */
+    height: 100%;
+    margin-right: 5px;
+}
+
+.collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: brightness(0.7); /* agar teks/icon tetap terlihat */
+}
+
+/* Animasi menggeser ke kiri */
+@keyframes slideCollage {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Biar icon & search tetap di atas */
+.search-container,
+.icon-container {
+    position: relative;
+    z-index: 2;
+}
+
+
+
+
+.search-container {
+    margin: 30px auto;
+    text-align: center;
+}
+
+.search-container input {
+    width: 40%;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    background-color: #dcdcdc;
+}
+.button {
+  padding: 12px 20px;
+  background-color: #007bff; /* Warna biru */
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: #0056b3;
+}
+
+/* Khusus tombol telusuri kecil */
+.button-search {
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+/* Khusus tombol tampilkan semua */
+.button-show-all {
+  background-color: #ffffff; 
+}
+
+.button-show-all:hover {
+  background-color: #ffffff;
+}
+
+.icon-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px auto;
+}
+
+.icon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border-radius: 15px;
+    width: 110px;
+    height: 110px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+    color: white;
+    text-align: center;
+}
+
+.icon-card:hover {
+    transform: scale(1.05);
+}
+
+.icon-card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1px;
+}
+
+.icon-card p {
+    margin: 3;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Container semua berita */
+#news-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Kartu berita */
+.news-card {
+  display: flex;
+  padding: 20px;
+  background-color: #ebebeb;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+/* Gambar berita */
+.news-card .news-image {
+  margin-right: 20px; /* beri jarak dari kiri */
+}
+
+.news-card .news-image img {
+  width: 450px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Konten berita */
+.news-card .news-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 1;
+  padding-top: 5px;
+}
+.button-show-all {
+  margin-top: 40px;
+  font-size: 15px;
+  margin-left: 20px;
+  background: #ffffff;
+}
+/* Judul bagian berita */
+.news-title {
+  margin-top: 40px;
+  font-size: 24px;
+  margin-left: 20px;
+}
+
+.news-title .news-label {
+  background: red;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.news-title em {
+  font-weight: normal;
+  font-style: italic;
+}
+
+/* Judul berita */
+.news-card .news-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Info penulis dan waktu */
+.news-card .news-content p {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 20px 0; /* geser ke bawah dari judul, beri jarak ke label */
+}
+
+/* Label kategori */
+.news-card .news-content span {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: 13px;
+  width: auto;
+  max-width: max-content;
+  white-space: nowrap;
+  text-align: center;
+  margin-top: auto;
+}
+/* Judul form */
+.form-title {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 28px;
+}
+
+/* Container form */
+.upload-form {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Semua input, select, textarea */
+.upload-form input[type="text"],
+.upload-form input[type="email"],
+.upload-form input[type="file"],
+.upload-form textarea,
+.upload-form select {
+  width: 96%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.upload-form input:focus,
+.upload-form textarea:focus,
+.upload-form select:focus {
+  border-color: #007BFF;
+  outline: none;
+}
+
+/* Tombol submit */
+.upload-form button[type="submit"] {
+  background-color: #007BFF;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.upload-form button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+.berita-detail-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.berita-detail-judul {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.berita-detail-gambar {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.berita-detail-isi {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.berita-detail-info {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.berita-detail-komentar-box {
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid #ccc;
+}
+
+.berita-detail-komentar-header {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.berita-detail-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.berita-detail-input,
+.berita-detail-textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-family: 'Poppins', sans-serif;
+}
+
+.berita-detail-textarea {
+    resize: vertical;
+    height: 100px;
+}
+
+.berita-detail-button {
+    background-color: #007BFF;
+    color: #fff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.berita-detail-button:hover {
+    background-color: #0056b3;
+}
+
+
+
+/* Responsif (mobile) */
+@media (max-width: 768px) {
+  .news-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .news-card .news-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .news-card .news-content {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}
+
+.site-footer {
+  background-color: #060a33;
+  color: #eee;
+  padding: 30px 15px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+.site-footer .container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-info {
+  flex: 1 1 300px;
+  min-width: 250px;
+}
+
+.footer-info h4 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.footer-info a {
+  color: #eee;
+  text-decoration: underline;
+}
+
+.footer-links {
+  flex: 1 1 200px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.footer-links a {
+  color: #eee;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ebc842;
+}
+
+.footer-social {
+  flex: 1 1 150px;
+  min-width: 120px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-social a {
+  color: #eee;
+  transition: color 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #ebc842;
+}
+
+@media (max-width: 700px) {
+  .site-footer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+
+
+.news-label.mandiri { background-color: #d65a4b; }
+.news-label.integritas { background-color: #b4db4c; color: black; }
+.news-label.gotong { background-color: #ebc842; color: black; }
+.news-label.nasionalisme { background-color: #2e9486; }
+.news-label.religius { background-color: #5c3b6f; }
